@@ -55,7 +55,7 @@ export function changeQty(id, delta) {
   const it = cart.find(i => i.id === id);
   if (!it) return;
   // BUG 8: minus increases — subtracted delta has the wrong sign.
-  it.qty = it.qty - delta;
+  it.qty = it.qty + delta;
   if (it.qty <= 0) cart.splice(cart.indexOf(it), 1);
   renderCart();
 }
